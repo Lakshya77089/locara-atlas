@@ -3,6 +3,17 @@
 Private, invitation-only portal for delivering curated egocentric household video
 datasets to enterprise clients. Built to the MVP PRD (v1.0).
 
+**🔗 Live demo:** https://locara.lakshyasharma.me
+
+Sign in with either demo account (**any password works**):
+
+| Role   | Email                   | Lands on      |
+| ------ | ----------------------- | ------------- |
+| Client | `client@demo.locara.ai` | Client portal |
+| Admin  | `admin@demo.locara.ai`  | Admin panel   |
+
+> The live demo runs in **demo mode** (built-in dataset, no backend required).
+
 > **Next.js note:** scaffolded on Next.js 16 (App Router, React 19) rather than the
 > PRD's Next 15 — the App Router paradigm is identical and 16 is the current stable.
 
