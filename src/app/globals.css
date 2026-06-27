@@ -1,26 +1,127 @@
 @import "tailwindcss";
 
+/*
+  Locara Atlas — Design System (PRD §11)
+  Dark, cinematic theme. Navy + steel blue.
+*/
+
+@theme {
+  /* Brand palette */
+  --color-brand: #1a3c5e; /* dark navy */
+  --color-brand-foreground: #f0f0f0;
+  --color-accent-blue: #2e86ab; /* steel blue */
+
+  /* Surfaces */
+  --color-background: #0f0f14; /* near black */
+  --color-surface: #1a1a2e; /* dark blue-black */
+  --color-surface-2: #20203a;
+  --color-border: #2a2a3e;
+
+  /* Text */
+  --color-text-primary: #f0f0f0;
+  --color-text-secondary: #9090a0;
+
+  /* Status */
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-info: #2e86ab;
+
+  /* Radii */
+  --radius-card: 0.875rem;
+
+  /* Fonts (wired in layout.tsx) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: var(--color-background);
+  --foreground: var(--color-text-primary);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  border-color: var(--color-border);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle page-level gradient glow */
+.bg-app-gradient {
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(46, 134, 171, 0.12), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(26, 60, 94, 0.18), transparent 55%),
+    var(--color-background);
+}
+
+/* Glassmorphism card (login) */
+.glass {
+  background: linear-gradient(180deg, rgba(26, 26, 46, 0.72), rgba(15, 15, 20, 0.72));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 0 0 1px rgba(46, 134, 171, 0.08),
+    0 20px 60px -20px rgba(0, 0, 0, 0.8),
+    0 0 40px -10px rgba(46, 134, 171, 0.25);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 999px;
+  border: 2px solid var(--color-background);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a52;
+}
+
+/* Hide scrollbar utility (chip rows) */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.05),
+    transparent
+  );
+  animation: shimmer 1.6s infinite;
 }
